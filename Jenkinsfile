@@ -48,4 +48,25 @@ pipeline {
             }
         }
     }
+    post {
+        success {
+            echo 'BUILD SUCCESSFUL!'
+
+            slackSend(
+                channel: '#devops_gsec',
+                message: "SUCCESS: ${JOB_NAME} Build #${BUILD_NUMBER}"
+            )
+        }
+
+        failure {
+            echo 'BUILD FAILED!'
+
+            slackSend(
+                channel: '#devops_gsec',
+                message: "FAILED: ${JOB_NAME} Build #${BUILD_NUMBER}"
+            )
+        }
+    }
+
+
 }
